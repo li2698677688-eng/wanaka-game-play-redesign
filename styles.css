@@ -1062,7 +1062,7 @@ textarea {
 }
 
 .rd-icon-btn[aria-expanded="true"]::before,
-.rd-icon-btn[aria-pressed="true"]:not(#rdPlayBtn)::before {
+.rd-icon-btn[aria-pressed="true"]:not(#rdPlayPauseBtn)::before {
   background: var(--overlay-12);
 }
 

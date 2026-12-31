@@ -7,8 +7,8 @@ const gameCoverFallback = document.getElementById("gameCoverFallback");
 const gameIframe = document.getElementById("gameIframe");
 const gameLoadingVeil = document.getElementById("gameLoadingVeil");
 const gamePauseVeil = document.getElementById("gamePauseVeil");
-const rdPlayBtn = document.getElementById("rdPlayBtn");
-const rdPauseBtn = document.getElementById("rdPauseBtn");
+const rdPlayPauseBtn = document.getElementById("rdPlayPauseBtn");
+const rdPlayPauseIcon = document.getElementById("rdPlayPauseIcon");
 const captureFlash = document.getElementById("captureFlash");
 const recordingIndicator = document.getElementById("recordingIndicator");
 const recordingTimer = document.getElementById("recordingTimer");
@@ -248,8 +248,15 @@ function syncIframeVolume() {
 function setPaused(paused) {
   state.paused = paused;
   gamePauseVeil.hidden = !paused;
-  rdPlayBtn?.setAttribute("aria-pressed", String(!paused));
-  rdPauseBtn?.setAttribute("aria-pressed", String(paused));
+  if (rdPlayPauseBtn && rdPlayPauseIcon) {
+    const label = paused ? t("playGame") : t("pauseGame");
+    rdPlayPauseBtn.setAttribute("aria-pressed", String(paused));
+    rdPlayPauseBtn.setAttribute("aria-label", label);
+    rdPlayPauseBtn.setAttribute("title", label);
+    rdPlayPauseIcon.src = paused ? "./assets/figma/icon-play.svg" : "./assets/figma/icon-pause.svg";
+    rdPlayPauseIcon.width = paused ? 19 : 24;
+    rdPlayPauseIcon.height = paused ? 22 : 24;
+  }
   syncIframeVolume();
 }
 
@@ -481,16 +488,11 @@ function applyLocale(lang) {
     btn.setAttribute("aria-label", t("restartGame"));
     btn.setAttribute("title", t("restartGame"));
   });
-  document.querySelectorAll('[data-action="play-game"]').forEach((btn) => {
-    if (btn.classList.contains("rd-icon-btn")) {
-      btn.setAttribute("aria-label", t("playGame"));
-      btn.setAttribute("title", t("playGame"));
-    }
-  });
-  document.querySelectorAll('[data-action="pause-game"]').forEach((btn) => {
-    btn.setAttribute("aria-label", t("pauseGame"));
-    btn.setAttribute("title", t("pauseGame"));
-  });
+  if (rdPlayPauseBtn) {
+    const label = state.paused ? t("playGame") : t("pauseGame");
+    rdPlayPauseBtn.setAttribute("aria-label", label);
+    rdPlayPauseBtn.setAttribute("title", label);
+  }
   reportTextarea.placeholder = t("reportPlaceholder");
   document.querySelectorAll("#langSubmenu [data-lang]").forEach((btn) => {
     btn.setAttribute("aria-checked", String(btn.dataset.lang === lang));
@@ -846,11 +848,11 @@ document.addEventListener("click", (event) => {
         loadGameIntoIframe(currentGame());
         showToast(t("gameRestarted"), "success", 1600);
         break;
+      case "toggle-play-pause":
+        setPaused(!state.paused);
+        break;
       case "play-game":
         setPaused(false);
-        break;
-      case "pause-game":
-        setPaused(!state.paused);
         break;
       case "prev-game":
         switchGame(-1);
