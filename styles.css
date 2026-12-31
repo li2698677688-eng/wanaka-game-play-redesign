@@ -1581,14 +1581,8 @@ textarea {
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
-}
-
-.rd-wordmark {
-  display: block;
-  width: 112.853px;
-  height: 24px;
 }
 
 .rd-qr-title {
@@ -2326,11 +2320,6 @@ textarea {
     gap: 5px;
   }
 
-  .rd-wordmark {
-    width: 94px;
-    height: 20px;
-  }
-
   .rd-qr-title {
     font-size: 14px;
     line-height: 17px;
@@ -2492,11 +2481,6 @@ textarea {
   .rd-qr-img {
     width: 54px;
     height: 54px;
-  }
-
-  .rd-wordmark {
-    width: 78px;
-    height: 16.6px;
   }
 
   .rd-qr-title {
