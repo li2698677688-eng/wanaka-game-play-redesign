@@ -110,7 +110,8 @@ textarea {
 }
 
 #player-shell-root[data-layout="current"] .rd-sidebar,
-#player-shell-root[data-layout="current"] .rd-expand-handle {
+#player-shell-root[data-layout="current"] .rd-expand-handle,
+#player-shell-root[data-layout="current"] .rd-game-nav-slot {
   display: none !important;
 }
 
@@ -140,7 +141,8 @@ textarea {
 #player-shell-root.fullscreen-mode .wp-side,
 #player-shell-root.fullscreen-mode .play-rail,
 #player-shell-root.fullscreen-mode .rd-sidebar,
-#player-shell-root.fullscreen-mode .rd-expand-handle {
+#player-shell-root.fullscreen-mode .rd-expand-handle,
+#player-shell-root.fullscreen-mode .rd-game-nav-slot {
   display: none !important;
 }
 
@@ -175,6 +177,78 @@ textarea {
 #player-shell-root[data-layout="redesign"] .play-game-area {
   background: var(--play-bg);
   padding: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.rd-game-nav-slot {
+  flex: 1 1 58px;
+  min-height: 58px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.rd-game-nav-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--overlay-08);
+  color: #ffffff;
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .rd-game-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rd-game-nav-btn {
+    transition: background-color 0.15s ease, transform 0.12s ease;
+  }
+
+  .rd-game-nav-btn:active {
+    transform: scale(0.97);
+  }
+}
+
+.rd-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.rd-nav-icon img {
+  display: block;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.rd-nav-icon--prev img {
+  transform: rotate(-90deg);
+}
+
+.rd-nav-icon--next img {
+  transform: rotate(90deg) scaleY(-1);
 }
 
 #player-shell-root.fullscreen-mode .play-game-area {

@@ -1,8 +1,9 @@
-import { AUTHOR_GAMES, GAME_DATA, I18N, RELATED_TABS } from "./data.js";
+import { AUTHOR_GAMES, GAME_DATA, I18N, PLAYLIST, RELATED_TABS } from "./data.js";
 
 const root = document.getElementById("player-shell-root");
 const gameArea = document.getElementById("gameArea");
 const gameViewport = document.getElementById("gameViewport");
+const gameCoverFallback = document.getElementById("gameCoverFallback");
 const gameIframe = document.getElementById("gameIframe");
 const gameLoadingVeil = document.getElementById("gameLoadingVeil");
 const captureFlash = document.getElementById("captureFlash");
@@ -13,7 +14,12 @@ const wpCardsGrid = document.getElementById("wpCardsGrid");
 const rdGamesGrid = document.getElementById("rdGamesGrid");
 const dialogGamesGrid = document.getElementById("dialogGamesGrid");
 
+const rdAppArtworkImg = document.getElementById("rdAppArtworkImg");
+const rdGameTitle = document.getElementById("rdGameTitle");
+const rdCreatorName = document.getElementById("rdCreatorName");
+const railAuthorName = document.getElementById("railAuthorName");
 const rdGenreTag = document.getElementById("rdGenreTag");
+const rdScoreNum = document.getElementById("rdScoreNum");
 const rdDescLead = document.getElementById("rdDescLead");
 const rdDescBodyText = document.getElementById("rdDescBodyText");
 const rdDescMoreBtn = document.getElementById("rdDescMoreBtn");
@@ -56,10 +62,11 @@ const initialLang = params.get("lang") === "zh" ? "zh" : "en";
 const state = {
   layout: initialLayout, // "redesign" | "current"
   lang: initialLang, // "en" | "zh"
+  gameIndex: 0,
   sidebarCollapsed: false,
-  liked: false,
-  likeCount: GAME_DATA.likeCount,
-  shareCount: GAME_DATA.shareCount,
+  likedByGame: {},
+  likeCountByGame: Object.fromEntries(PLAYLIST.map((g) => [g.id, g.likeCount])),
+  shareCountByGame: Object.fromEntries(PLAYLIST.map((g) => [g.id, g.shareCount])),
   descExpanded: false,
   wpTab: "recommended",
   rdTab: "popular",
@@ -74,7 +81,12 @@ const state = {
   activeTrigger: null,
   activeDrawer: null, // "author" | "details" | "versions" | null
   toastTimer: null,
+  veilTimer: null,
 };
+
+function currentGame() {
+  return PLAYLIST[state.gameIndex] || PLAYLIST[0];
+}
 
 function t(key) {
   return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
@@ -96,72 +108,124 @@ function showToast(message, kind = "success", duration = 2000) {
 /* =====================================================================
    PERSISTENT LIVE GAME IFRAME + POSTMESSAGE BRIDGE
    ===================================================================== */
-function mountLiveGame() {
-  const iframeUrl = new URL(GAME_DATA.iframeBaseUrl);
+let bridgeInitialized = false;
+
+function hideGameLoadingVeil() {
+  gameLoadingVeil.classList.add("is-hidden");
+  clearTimeout(state.veilTimer);
+  state.veilTimer = setTimeout(() => {
+    gameLoadingVeil.hidden = true;
+  }, 360);
+}
+
+function showGameLoadingVeil() {
+  clearTimeout(state.veilTimer);
+  gameLoadingVeil.hidden = false;
+  gameLoadingVeil.classList.remove("is-hidden");
+}
+
+function loadGameIntoIframe(game) {
+  const iframeUrl = new URL(
+    `${GAME_DATA.sandboxOrigin}/games/${game.id}/${game.exportId}/index.html`
+  );
   iframeUrl.searchParams.set("parentOrigin", window.location.origin);
-  iframeUrl.searchParams.set("gameId", GAME_DATA.id);
-  iframeUrl.searchParams.set("gameVersionId", GAME_DATA.versionId);
+  iframeUrl.searchParams.set("gameId", game.id);
+  if (game.versionId) {
+    iframeUrl.searchParams.set("gameVersionId", game.versionId);
+  }
+  showGameLoadingVeil();
+  gameCoverFallback.src = game.cover;
+  gameCoverFallback.alt = `${game.title[state.lang]} cover`;
+  gameIframe.title = game.title[state.lang];
+  gameIframe.src = iframeUrl.toString();
+  state.veilTimer = setTimeout(hideGameLoadingVeil, 4500);
+}
 
-  let veilHidden = false;
-  const hideVeil = () => {
-    if (veilHidden) return;
-    veilHidden = true;
-    gameLoadingVeil.classList.add("is-hidden");
-    setTimeout(() => {
-      gameLoadingVeil.hidden = true;
-    }, 360);
-  };
-
-  gameIframe.addEventListener("load", () => {
-    try {
-      gameIframe.contentWindow?.postMessage(
-        { command: "wanakaPreviewReadyRequest" },
-        GAME_DATA.sandboxOrigin
-      );
-      syncIframeVolume();
-    } catch {
-      // Ignore cross-origin postMessage restrictions if any
-    }
-    setTimeout(hideVeil, 900);
-  });
-
-  window.addEventListener("message", (event) => {
-    if (event.origin !== GAME_DATA.sandboxOrigin) return;
-    const data = event.data;
-    if (!data || typeof data !== "object") return;
-
-    // Complete Wanaka native platform bridge handshake so the live game boots cleanly
-    if (data.type === "WANAKA_BRIDGE_HELLO" && typeof data.version === "number" && typeof data.sessionId === "string") {
-      const accepted = data.version >= 0 && data.version <= 9;
-      const ack = {
-        type: "WANAKA_BRIDGE_ACK",
-        version: data.version,
-        sessionId: data.sessionId,
-        minVersion: 0,
-        maxVersion: Math.max(0, Math.min(9, Math.max(2, data.version))),
-        accepted,
-      };
+function mountLiveGame() {
+  if (!bridgeInitialized) {
+    bridgeInitialized = true;
+    gameIframe.addEventListener("load", () => {
       try {
-        gameIframe.contentWindow?.postMessage(ack, GAME_DATA.sandboxOrigin);
+        gameIframe.contentWindow?.postMessage(
+          { command: "wanakaPreviewReadyRequest" },
+          GAME_DATA.sandboxOrigin
+        );
         syncIframeVolume();
       } catch {
-        // No-op
+        // Ignore cross-origin postMessage restrictions if any
       }
-      return;
-    }
+      setTimeout(hideGameLoadingVeil, 900);
+    });
 
-    if (data.command === "wanakaExportWatermarkHost" && event.ports?.[0]) {
-      event.ports[0].postMessage("mounted");
-      event.ports[0].close();
-    }
-    if (data.type === "wanaka-runtime-performance-ready" || data.command === "wanakaPreviewReady") {
-      hideVeil();
-    }
-  });
+    window.addEventListener("message", (event) => {
+      if (event.origin !== GAME_DATA.sandboxOrigin) return;
+      const data = event.data;
+      if (!data || typeof data !== "object") return;
 
-  gameIframe.src = iframeUrl.toString();
-  // Safety fallback so cover/game never stays dimmed indefinitely
-  setTimeout(hideVeil, 4500);
+      // Complete Wanaka native platform bridge handshake so the live game boots cleanly
+      if (
+        data.type === "WANAKA_BRIDGE_HELLO" &&
+        typeof data.version === "number" &&
+        typeof data.sessionId === "string"
+      ) {
+        const accepted = data.version >= 0 && data.version <= 9;
+        const ack = {
+          type: "WANAKA_BRIDGE_ACK",
+          version: data.version,
+          sessionId: data.sessionId,
+          minVersion: 0,
+          maxVersion: Math.max(0, Math.min(9, Math.max(2, data.version))),
+          accepted,
+        };
+        try {
+          gameIframe.contentWindow?.postMessage(ack, GAME_DATA.sandboxOrigin);
+          syncIframeVolume();
+        } catch {
+          // No-op
+        }
+        return;
+      }
+
+      if (data.command === "wanakaExportWatermarkHost" && event.ports?.[0]) {
+        event.ports[0].postMessage("mounted");
+        event.ports[0].close();
+      }
+      if (
+        data.type === "wanaka-runtime-performance-ready" ||
+        data.command === "wanakaPreviewReady"
+      ) {
+        hideGameLoadingVeil();
+      }
+    });
+  }
+
+  loadGameIntoIframe(currentGame());
+}
+
+function syncCurrentGameMeta() {
+  const game = currentGame();
+  const titleText = game.title[state.lang];
+  document.title = `${titleText} | Wanaka`;
+  rdAppArtworkImg.src = game.cover;
+  rdAppArtworkImg.alt = `${titleText} artwork`;
+  rdGameTitle.textContent = titleText;
+  rdCreatorName.textContent = game.author;
+  if (railAuthorName) railAuthorName.textContent = game.author;
+  rdGenreTag.textContent = game.genre[state.lang];
+  rdScoreNum.textContent = game.score;
+  shareLinkText.textContent = game.shareUrl;
+  renderDescription();
+  syncStatsUI();
+}
+
+function switchGame(delta) {
+  state.gameIndex = (state.gameIndex + delta + PLAYLIST.length) % PLAYLIST.length;
+  state.descExpanded = false;
+  closeAllPopovers();
+  const game = currentGame();
+  syncCurrentGameMeta();
+  loadGameIntoIframe(game);
+  showToast(`${t("switchedTo")}: ${game.title[state.lang]}`, "success", 1800);
 }
 
 function syncIframeVolume() {
@@ -186,8 +250,10 @@ function updateViewportGeometry() {
   const cs = getComputedStyle(gameArea);
   const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
   const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+  const reserveNavY =
+    state.layout === "redesign" && !root.classList.contains("fullscreen-mode") ? 116 : 0;
   const availW = Math.max(0, rect.width - padX);
-  const availH = Math.max(0, rect.height - padY);
+  const availH = Math.max(0, rect.height - padY - reserveNavY);
 
   let targetW = availW;
   let targetH = targetW / GAME_ASPECT_RATIO;
@@ -335,7 +401,7 @@ function renderDialogCards() {
 }
 
 function renderDescription() {
-  const desc = GAME_DATA.description[state.lang];
+  const desc = currentGame().description[state.lang];
   if (state.descExpanded) {
     rdDescLead.textContent = "";
     rdDescBodyText.textContent = desc.full;
@@ -350,26 +416,31 @@ function renderDescription() {
 }
 
 function syncStatsUI() {
+  const game = currentGame();
+  const isLiked = Boolean(state.likedByGame[game.id]);
+  const likeCount = state.likeCountByGame[game.id] ?? game.likeCount;
+  const shareCount = state.shareCountByGame[game.id] ?? game.shareCount;
+
   document.querySelectorAll("[data-like-count]").forEach((el) => {
-    el.textContent = String(state.likeCount);
+    el.textContent = String(likeCount);
   });
   document.querySelectorAll("[data-visits-count]").forEach((el) => {
-    el.textContent = GAME_DATA.visitsCompact[state.lang];
+    el.textContent = game.visitsCompact[state.lang];
   });
   document.querySelectorAll("[data-share-count]").forEach((el) => {
-    el.textContent = String(state.shareCount);
+    el.textContent = String(shareCount);
   });
   document.querySelectorAll('[data-action="toggle-like"]').forEach((btn) => {
-    btn.setAttribute("aria-pressed", String(state.liked));
+    btn.setAttribute("aria-pressed", String(isLiked));
   });
   const railLikeIcon = document.querySelector('[data-like-icon="rail"]');
   if (railLikeIcon) {
-    railLikeIcon.classList.toggle("play-rail-icon--liked", state.liked);
-    railLikeIcon.classList.toggle("play-rail-icon--like", !state.liked);
+    railLikeIcon.classList.toggle("play-rail-icon--liked", isLiked);
+    railLikeIcon.classList.toggle("play-rail-icon--like", !isLiked);
   }
   const rdLikeIcon = document.getElementById("rdLikeIcon");
   if (rdLikeIcon) {
-    rdLikeIcon.src = state.liked
+    rdLikeIcon.src = isLiked
       ? "./assets/figma/icon-like-liked.svg"
       : "./assets/figma/icon-like.svg";
   }
@@ -385,13 +456,11 @@ function applyLocale(lang) {
     btn.setAttribute("aria-label", t("exit"));
     if (btn.hasAttribute("title")) btn.setAttribute("title", t("exit"));
   });
-  rdGenreTag.textContent = GAME_DATA.genre[lang];
   reportTextarea.placeholder = t("reportPlaceholder");
   document.querySelectorAll("#langSubmenu [data-lang]").forEach((btn) => {
     btn.setAttribute("aria-checked", String(btn.dataset.lang === lang));
   });
-  renderDescription();
-  syncStatsUI();
+  syncCurrentGameMeta();
   renderWpCards();
   renderRdCards();
   renderDialogCards();
@@ -739,11 +808,21 @@ document.addEventListener("click", (event) => {
   if (actionEl) {
     const action = actionEl.dataset.action;
     switch (action) {
-      case "toggle-like":
-        state.liked = !state.liked;
-        state.likeCount += state.liked ? 1 : -1;
+      case "prev-game":
+        switchGame(-1);
+        break;
+      case "next-game":
+        switchGame(1);
+        break;
+      case "toggle-like": {
+        const game = currentGame();
+        const nextLiked = !state.likedByGame[game.id];
+        state.likedByGame[game.id] = nextLiked;
+        state.likeCountByGame[game.id] =
+          (state.likeCountByGame[game.id] ?? game.likeCount) + (nextLiked ? 1 : -1);
         syncStatsUI();
         break;
+      }
       case "toggle-volume":
         togglePopover("volume", actionEl);
         break;
@@ -778,11 +857,13 @@ document.addEventListener("click", (event) => {
         closeAllPopovers();
         downloadDialog.showModal();
         break;
-      case "copy-share-link":
-        state.shareCount += 1;
+      case "copy-share-link": {
+        const game = currentGame();
+        state.shareCountByGame[game.id] = (state.shareCountByGame[game.id] ?? game.shareCount) + 1;
         syncStatsUI();
-        copyText(GAME_DATA.shareUrl);
+        copyText(game.shareUrl);
         break;
+      }
       case "shuffle-related": {
         const key = state.layout === "redesign" ? state.rdTab : state.wpTab;
         state.tabOffsets[key] = (state.tabOffsets[key] + 2) % (RELATED_TABS[key]?.length || 10);
@@ -832,9 +913,10 @@ document.addEventListener("click", (event) => {
 
   const shareBtn = event.target.closest("[data-share-channel]");
   if (shareBtn) {
-    state.shareCount += 1;
+    const game = currentGame();
+    state.shareCountByGame[game.id] = (state.shareCountByGame[game.id] ?? game.shareCount) + 1;
     syncStatsUI();
-    copyText(GAME_DATA.shareUrl);
+    copyText(game.shareUrl);
     closeAllPopovers();
     return;
   }

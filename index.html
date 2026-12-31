@@ -101,8 +101,17 @@
          ================================================================ -->
     <main class="play-wrapper play-wrapper--desktop" id="playWrapper">
       <div class="play-game-area" id="gameArea">
+        <div class="rd-game-nav-slot rd-game-nav-slot--top">
+          <button type="button" class="rd-game-nav-btn" id="rdPrevGameBtn" data-action="prev-game">
+            <span class="rd-nav-icon rd-nav-icon--prev" aria-hidden="true">
+              <img src="./assets/figma/icon-arrow-prev.svg" width="14" height="14" alt="" />
+            </span>
+            <span data-i18n="previousGame">Previous</span>
+          </button>
+        </div>
+
         <div class="play-game-viewport" id="gameViewport">
-          <img class="game-cover-fallback" src="./assets/live/pixel-bloom-cover.png" alt="Pixel Bloom game cover" />
+          <img class="game-cover-fallback" id="gameCoverFallback" src="./assets/live/pixel-bloom-cover.png" alt="Pixel Bloom game cover" />
           <div class="game-loading-veil" id="gameLoadingVeil">
             <div class="game-loading-spinner" aria-hidden="true"></div>
             <p class="game-loading-text" data-i18n="loadingGame">Loading your world…</p>
@@ -122,6 +131,15 @@
             <span id="recordingTimer">00:00</span>
           </div>
         </div>
+
+        <div class="rd-game-nav-slot rd-game-nav-slot--bottom">
+          <button type="button" class="rd-game-nav-btn" id="rdNextGameBtn" data-action="next-game">
+            <span class="rd-nav-icon rd-nav-icon--next" aria-hidden="true">
+              <img src="./assets/figma/icon-arrow-next.svg" width="14" height="14" alt="" />
+            </span>
+            <span data-i18n="nextGame">Next</span>
+          </button>
+        </div>
       </div>
 
       <!-- MODE 1: CURRENT LIVE PAGE BOTTOM ACTION RAIL (.play-rail) -->
@@ -129,7 +147,7 @@
         <div class="play-rail-group play-rail-group--top" role="group" aria-label="Game stats">
           <button type="button" class="play-rail-author" data-action="open-author" aria-label="CHAI">
             <img class="play-avatar" src="./assets/live/author-chai.webp" alt="" width="40" height="40" />
-            <span class="play-rail-author-name">CHAI</span>
+            <span class="play-rail-author-name" id="railAuthorName">CHAI</span>
           </button>
 
           <button type="button" class="play-rail-stat" data-action="toggle-like" aria-pressed="false" aria-label="Like">
@@ -252,14 +270,14 @@
         <!-- Title & Creator + Score Summary (53160:53692) -->
         <section class="rd-game-head">
           <div class="rd-app-artwork">
-            <img src="./assets/live/pixel-bloom-cover.png" alt="Pixel Bloom artwork" />
+            <img id="rdAppArtworkImg" src="./assets/live/pixel-bloom-cover.png" alt="Pixel Bloom artwork" />
           </div>
 
           <div class="rd-game-meta">
             <h1 class="rd-game-title" id="rdGameTitle">Pixel Bloom</h1>
             <div class="rd-creator-genre">
               <button type="button" class="rd-creator-btn" data-action="open-author">
-                <span>CHAI</span>
+                <span id="rdCreatorName">CHAI</span>
                 <img src="./assets/figma/icon-creator-chevron.svg" width="13" height="13" alt="" />
               </button>
               <span class="rd-genre-tag" id="rdGenreTag">Casual</span>
@@ -271,7 +289,7 @@
               <span class="rd-icon-16">
                 <img src="./assets/figma/icon-esports-gold.svg" width="15.43" height="15.41" alt="" />
               </span>
-              <span class="rd-score-num">8.0</span>
+              <span class="rd-score-num" id="rdScoreNum">8.0</span>
             </div>
             <span class="rd-score-denom">/10</span>
           </div>
