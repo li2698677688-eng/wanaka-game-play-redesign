@@ -15,6 +15,7 @@
   --overlay-04: rgba(255, 255, 255, 0.04);
   --wp-header: 60px;
   --wp-width: clamp(310px, 25vw, 400px);
+  --rd-width: clamp(248px, 20vw, 380px);
   --scrollbar-thumb: rgba(255, 255, 255, 0.24);
   --scrollbar-track: transparent;
 }
@@ -796,8 +797,8 @@ textarea {
    MODE 2: FIGMA OPTIMIZED REDESIGN SIDEBAR (node 53160:53661)
    ===================================================================== */
 .rd-sidebar {
-  width: 400px;
-  flex: 0 0 400px;
+  width: var(--rd-width);
+  flex: 0 0 var(--rd-width);
   height: 100%;
   background: var(--play-bg);
   box-shadow: -1px 0 0 0 var(--overlay-08);
@@ -805,6 +806,8 @@ textarea {
   flex-direction: column;
   position: relative;
   z-index: 20;
+  container-type: inline-size;
+  container-name: rd-sidebar;
 }
 
 /* Top Toolbar (53160:53665) */
@@ -820,7 +823,7 @@ textarea {
 .rd-toolbar-left {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: clamp(12px, 5.5cqi, 24px);
 }
 
 .rd-icon-btn {
@@ -1386,9 +1389,9 @@ textarea {
 .rd-qr-title {
   margin: 0;
   font-family: var(--font-poppins);
-  font-size: 18px;
+  font-size: 16.5px;
   font-weight: 500;
-  line-height: 21px;
+  line-height: 20px;
   color: #ffffff;
   white-space: nowrap;
 }
@@ -1396,9 +1399,9 @@ textarea {
 .rd-qr-sub {
   margin: 0;
   font-family: var(--font-poppins);
-  font-size: 16px;
+  font-size: 14.5px;
   font-weight: 400;
-  line-height: 18px;
+  line-height: 17px;
   color: #ffffff;
   opacity: 0.7;
   white-space: nowrap;
@@ -1985,15 +1988,324 @@ textarea {
   flex-shrink: 0;
 }
 
+/* Responsive interior adaptation for proportional sidebar widths */
+@container rd-sidebar (max-width: 360px) {
+  .rd-toolbar {
+    padding: 18px 14px 14px 14px;
+  }
+
+  .rd-game-head,
+  .rd-stats-row,
+  .rd-desc-wrap,
+  .rd-cta-wrap,
+  .rd-related-head,
+  .rd-tabs,
+  .rd-games-grid {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .rd-app-artwork {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+  }
+
+  .rd-game-head {
+    gap: 10px;
+  }
+
+  .rd-game-title {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .rd-creator-btn {
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .rd-genre-tag {
+    font-size: 11px;
+    line-height: 14px;
+  }
+
+  .rd-score-num {
+    font-size: 19px;
+    line-height: 24px;
+  }
+
+  .rd-stat-card {
+    padding: 10px 8px;
+    gap: 6px;
+  }
+
+  .rd-stat-val {
+    font-size: 13px;
+  }
+
+  .rd-desc-card {
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  .rd-cta-btn {
+    height: 38px;
+    font-size: 15px;
+    gap: 8px;
+  }
+
+  .rd-tabs {
+    gap: 6px;
+  }
+
+  .rd-tab {
+    padding: 7px 9px;
+    font-size: 12.5px;
+    line-height: 13px;
+    border-radius: 9px;
+  }
+
+  .rd-games-grid {
+    column-gap: 10px;
+    row-gap: 14px;
+  }
+
+  .rd-game-card {
+    gap: 8px;
+  }
+
+  .rd-game-info {
+    gap: 6px;
+  }
+
+  .rd-game-name {
+    font-size: 14px;
+    line-height: 16px;
+  }
+
+  .rd-game-rating {
+    font-size: 12px;
+    line-height: 14px;
+  }
+
+  .rd-scroll {
+    padding-bottom: 176px;
+  }
+
+  .rd-footer-fade {
+    padding: 14px 14px 0 14px;
+  }
+
+  .rd-more-games-btn {
+    height: 36px;
+    font-size: 13px;
+  }
+
+  .rd-qr-wrap {
+    padding: 10px 14px;
+  }
+
+  .rd-qr-card {
+    padding: 12px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+
+  .rd-qr-img {
+    width: 66px;
+    height: 66px;
+  }
+
+  .rd-qr-copy {
+    gap: 5px;
+  }
+
+  .rd-wordmark {
+    width: 94px;
+    height: 20px;
+  }
+
+  .rd-qr-title {
+    font-size: 14px;
+    line-height: 17px;
+  }
+
+  .rd-qr-sub {
+    font-size: 12.5px;
+    line-height: 15px;
+  }
+}
+
+@container rd-sidebar (max-width: 295px) {
+  .rd-toolbar {
+    padding: 16px 12px 12px 12px;
+  }
+
+  .rd-icon-btn {
+    min-inline-size: 20px;
+    min-block-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .rd-icon-btn img {
+    max-width: 20px;
+    max-height: 20px;
+  }
+
+  .rd-game-head,
+  .rd-stats-row,
+  .rd-desc-wrap,
+  .rd-cta-wrap,
+  .rd-related-head,
+  .rd-tabs,
+  .rd-games-grid {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .rd-app-artwork {
+    width: 40px;
+    height: 40px;
+  }
+
+  .rd-game-title {
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .rd-creator-genre {
+    gap: 6px;
+  }
+
+  .rd-creator-btn {
+    font-size: 12px;
+  }
+
+  .rd-score-num {
+    font-size: 17px;
+    line-height: 20px;
+  }
+
+  .rd-stats-row {
+    gap: 6px;
+  }
+
+  .rd-stat-card {
+    padding: 8px 4px;
+    gap: 5px;
+  }
+
+  .rd-icon-24 {
+    width: 20px;
+    height: 20px;
+  }
+
+  .rd-icon-24 img {
+    max-width: 20px;
+    max-height: 20px;
+  }
+
+  .rd-stat-val {
+    font-size: 12px;
+  }
+
+  .rd-desc-card {
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .rd-cta-btn {
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .rd-related-head {
+    height: 36px;
+  }
+
+  .rd-related-head h2 {
+    font-size: 14px;
+  }
+
+  .rd-tabs {
+    gap: 4px;
+  }
+
+  .rd-tab {
+    padding: 6px 7px;
+    font-size: 11.5px;
+    line-height: 12px;
+    border-radius: 8px;
+  }
+
+  .rd-games-grid {
+    column-gap: 8px;
+    row-gap: 12px;
+  }
+
+  .rd-game-name {
+    font-size: 13px;
+    line-height: 15px;
+  }
+
+  .rd-game-rating {
+    font-size: 11px;
+    line-height: 13px;
+  }
+
+  .rd-scroll {
+    padding-bottom: 154px;
+  }
+
+  .rd-footer-fade {
+    padding: 12px 12px 0 12px;
+  }
+
+  .rd-more-games-btn {
+    height: 34px;
+    font-size: 12.5px;
+  }
+
+  .rd-qr-wrap {
+    padding: 8px 12px 10px;
+  }
+
+  .rd-qr-card {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .rd-qr-img {
+    width: 54px;
+    height: 54px;
+  }
+
+  .rd-wordmark {
+    width: 78px;
+    height: 16.6px;
+  }
+
+  .rd-qr-title {
+    font-size: 12px;
+    line-height: 14.5px;
+    white-space: normal;
+  }
+
+  .rd-qr-sub {
+    font-size: 11px;
+    line-height: 13px;
+    white-space: normal;
+  }
+}
+
 @media (max-width: 1099px) {
   #player-shell-root[data-layout="current"] {
     padding-right: 0;
   }
   #player-shell-root[data-layout="current"] .wp-side {
     display: none;
-  }
-  .rd-sidebar {
-    width: 340px;
-    flex-basis: 340px;
   }
 }

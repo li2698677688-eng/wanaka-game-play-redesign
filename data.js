@@ -33,7 +33,7 @@ export const GAME_DATA = {
     en: {
       lead: "Cut a mystery block again and again until a hidden picture blooms.",
       truncated:
-        "Eight tools with unique physics: Jelly Knife, Kinetic Sand Knife, Pixel Roller, Laser Sw...",
+        "Eight tools with unique physics: Jelly Knife, Kinetic Sand Knife, Pixel Roller...",
       full: "A satisfying pixel-reveal game: cut a mystery block again and again and watch it break into finer and finer pixels until a hidden picture blooms out of the mosaic, up to 256 × 256. Eight tools, each with its own material and motion: Jelly Knife, Kinetic Sand Knife, Pixel Roller, Marble Cascade, Candy Press, Sand Shaver, Laser Sweep and Domino Flip. Pick a built-in picture or upload your own. Plays on desktop and phone, with English, Traditional Chinese and Japanese UI.",
     },
     zh: {
