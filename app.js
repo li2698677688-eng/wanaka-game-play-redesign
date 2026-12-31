@@ -177,26 +177,27 @@ function syncIframeVolume() {
 }
 
 /* =====================================================================
-   GAME VIEWPORT SIZING (16:9 fit in Current mode, Figma frame in Redesign)
+   GAME VIEWPORT SIZING (Strict 1920x1080 / 16:9 ratio in ALL modes)
    ===================================================================== */
+const GAME_ASPECT_RATIO = 1920 / 1080;
+
 function updateViewportGeometry() {
-  if (root.classList.contains("fullscreen-mode")) {
-    gameViewport.style.width = "";
-    gameViewport.style.height = "";
-    return;
+  const rect = gameArea.getBoundingClientRect();
+  const cs = getComputedStyle(gameArea);
+  const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+  const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+  const availW = Math.max(0, rect.width - padX);
+  const availH = Math.max(0, rect.height - padY);
+
+  let targetW = availW;
+  let targetH = targetW / GAME_ASPECT_RATIO;
+  if (targetH > availH) {
+    targetH = availH;
+    targetW = targetH * GAME_ASPECT_RATIO;
   }
-  if (state.layout === "current") {
-    const rect = gameArea.getBoundingClientRect();
-    const availW = Math.max(0, rect.width);
-    const availH = Math.max(0, rect.height);
-    const targetW = Math.min(availW, availH * (16 / 9));
-    const targetH = targetW * (9 / 16);
-    gameViewport.style.width = `${Math.floor(targetW)}px`;
-    gameViewport.style.height = `${Math.floor(targetH)}px`;
-  } else {
-    gameViewport.style.width = "";
-    gameViewport.style.height = "";
-  }
+
+  gameViewport.style.width = `${Math.round(targetW)}px`;
+  gameViewport.style.height = `${Math.round(targetH)}px`;
 }
 
 const resizeObserver = new ResizeObserver(updateViewportGeometry);
