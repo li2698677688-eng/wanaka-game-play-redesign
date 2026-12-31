@@ -6,6 +6,9 @@ const gameViewport = document.getElementById("gameViewport");
 const gameCoverFallback = document.getElementById("gameCoverFallback");
 const gameIframe = document.getElementById("gameIframe");
 const gameLoadingVeil = document.getElementById("gameLoadingVeil");
+const gamePauseVeil = document.getElementById("gamePauseVeil");
+const rdPlayBtn = document.getElementById("rdPlayBtn");
+const rdPauseBtn = document.getElementById("rdPauseBtn");
 const captureFlash = document.getElementById("captureFlash");
 const recordingIndicator = document.getElementById("recordingIndicator");
 const recordingTimer = document.getElementById("recordingTimer");
@@ -74,6 +77,7 @@ const state = {
   tabOffsets: { popular: 0, recommended: 0, similar: 0 },
   volume: 80,
   muted: false,
+  paused: false,
   recording: false,
   recordSeconds: 0,
   recordInterval: null,
@@ -221,6 +225,7 @@ function syncCurrentGameMeta() {
 function switchGame(delta) {
   state.gameIndex = (state.gameIndex + delta + PLAYLIST.length) % PLAYLIST.length;
   state.descExpanded = false;
+  setPaused(false);
   closeAllPopovers();
   const game = currentGame();
   syncCurrentGameMeta();
@@ -229,7 +234,7 @@ function switchGame(delta) {
 }
 
 function syncIframeVolume() {
-  const effective = state.muted ? 0 : state.volume / 100;
+  const effective = state.muted || state.paused ? 0 : state.volume / 100;
   try {
     gameIframe.contentWindow?.postMessage(
       { command: "volume", value: effective },
@@ -238,6 +243,14 @@ function syncIframeVolume() {
   } catch {
     // No-op
   }
+}
+
+function setPaused(paused) {
+  state.paused = paused;
+  gamePauseVeil.hidden = !paused;
+  rdPlayBtn?.setAttribute("aria-pressed", String(!paused));
+  rdPauseBtn?.setAttribute("aria-pressed", String(paused));
+  syncIframeVolume();
 }
 
 /* =====================================================================
@@ -250,8 +263,8 @@ function updateViewportGeometry() {
   const cs = getComputedStyle(gameArea);
   const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
   const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
-  const reserveNavY =
-    state.layout === "redesign" && !root.classList.contains("fullscreen-mode") ? 116 : 0;
+  const isRedesignOpen = state.layout === "redesign" && !root.classList.contains("fullscreen-mode");
+  const reserveNavY = isRedesignOpen ? (rect.width <= 740 ? 136 : 168) : 0;
   const availW = Math.max(0, rect.width - padX);
   const availH = Math.max(0, rect.height - padY - reserveNavY);
 
@@ -456,6 +469,28 @@ function applyLocale(lang) {
     btn.setAttribute("aria-label", t("exit"));
     if (btn.hasAttribute("title")) btn.setAttribute("title", t("exit"));
   });
+  document.querySelectorAll('[data-action="prev-game"]').forEach((btn) => {
+    btn.setAttribute("aria-label", t("previousGame"));
+    btn.setAttribute("title", t("previousGame"));
+  });
+  document.querySelectorAll('[data-action="next-game"]').forEach((btn) => {
+    btn.setAttribute("aria-label", t("nextGame"));
+    btn.setAttribute("title", t("nextGame"));
+  });
+  document.querySelectorAll('[data-action="restart-game"]').forEach((btn) => {
+    btn.setAttribute("aria-label", t("restartGame"));
+    btn.setAttribute("title", t("restartGame"));
+  });
+  document.querySelectorAll('[data-action="play-game"]').forEach((btn) => {
+    if (btn.classList.contains("rd-icon-btn")) {
+      btn.setAttribute("aria-label", t("playGame"));
+      btn.setAttribute("title", t("playGame"));
+    }
+  });
+  document.querySelectorAll('[data-action="pause-game"]').forEach((btn) => {
+    btn.setAttribute("aria-label", t("pauseGame"));
+    btn.setAttribute("title", t("pauseGame"));
+  });
   reportTextarea.placeholder = t("reportPlaceholder");
   document.querySelectorAll("#langSubmenu [data-lang]").forEach((btn) => {
     btn.setAttribute("aria-checked", String(btn.dataset.lang === lang));
@@ -588,10 +623,8 @@ function positionPopoverNear(popoverEl, triggerEl, preferAbove = false) {
     top = margin;
   }
 
-  let left = tr.right - pr.width;
-  if (left < margin) {
-    left = Math.min(tr.left, window.innerWidth - pr.width - margin);
-  }
+  let left =
+    tr.left < window.innerWidth * 0.5 ? tr.left - 12 : tr.right - pr.width;
   left = Math.max(margin, Math.min(left, window.innerWidth - pr.width - margin));
 
   popoverEl.style.left = `${Math.round(left)}px`;
@@ -609,9 +642,9 @@ function togglePopover(kind, triggerEl) {
   triggerEl.setAttribute("aria-expanded", "true");
   overlayScrim.hidden = false;
 
-  const preferAbove = state.layout === "current";
+  const preferAbove = triggerEl.getBoundingClientRect().top > window.innerHeight * 0.5;
   if (kind === "volume") {
-    positionPopoverNear(volumePopover, triggerEl, false);
+    positionPopoverNear(volumePopover, triggerEl, preferAbove);
   } else if (kind === "share") {
     positionPopoverNear(sharePopover, triggerEl, preferAbove);
   } else if (kind === "more") {
@@ -808,6 +841,17 @@ document.addEventListener("click", (event) => {
   if (actionEl) {
     const action = actionEl.dataset.action;
     switch (action) {
+      case "restart-game":
+        setPaused(false);
+        loadGameIntoIframe(currentGame());
+        showToast(t("gameRestarted"), "success", 1600);
+        break;
+      case "play-game":
+        setPaused(false);
+        break;
+      case "pause-game":
+        setPaused(!state.paused);
+        break;
       case "prev-game":
         switchGame(-1);
         break;
