@@ -381,6 +381,10 @@ function applyLocale(lang) {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     el.textContent = t(el.dataset.i18n);
   });
+  document.querySelectorAll('[data-action="exit-game"]').forEach((btn) => {
+    btn.setAttribute("aria-label", t("exit"));
+    if (btn.hasAttribute("title")) btn.setAttribute("title", t("exit"));
+  });
   rdGenreTag.textContent = GAME_DATA.genre[lang];
   reportTextarea.placeholder = t("reportPlaceholder");
   document.querySelectorAll("#langSubmenu [data-lang]").forEach((btn) => {
