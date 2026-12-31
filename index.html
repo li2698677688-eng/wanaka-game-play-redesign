@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Bloom | Wanaka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="player-shell-root" class="portal-desktop-player play-desktop-host" data-device="desktop" data-layout="redesign" data-sidebar-collapsed="false">
+
+    <!-- ================================================================
+         MODE 1: CURRENT LIVE PAGE TOP BAR (.wp-bar.wp-desktop)
+         Exact replica of https://wanaka.games/g/gam_0hwGZPYPmc1Ld93
+         ================================================================ -->
+    <header class="wp-bar wp-desktop" aria-label="Wanaka navigation">
+      <a class="wp-brand" href="https://wanaka.games/" target="_blank" rel="noopener noreferrer" aria-label="Wanaka">
+        <svg role="img" aria-label="Wanaka" width="118" height="18" viewBox="0 0 118 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 0.00012207H5.53838V17.9999H0V0.00012207Z" fill="currentColor"></path>
+          <path d="M8.30664 0H12.4604V12.4614H8.30664V0Z" fill="currentColor"></path>
+          <path d="M15.2285 0H20.7669V17.9997H15.2285V0Z" fill="currentColor"></path>
+          <path d="M8.30664 12.4615L8.30664 17.9999L5.53745 17.9999L5.53745 12.4615L8.30664 12.4615Z" fill="currentColor"></path>
+          <path d="M15.2285 12.4615L15.2285 17.9999L12.4593 17.9999L12.4593 12.4615L15.2285 12.4615Z" fill="currentColor"></path>
+          <path d="M39.4629 13.1538L39.4629 17.9999L22.8477 17.9999L22.8477 13.1538L39.4629 13.1538Z" fill="currentColor"></path>
+          <path d="M22.8477 6.57703L28.386 6.57703L28.386 17.9999H22.8477L22.8477 6.57703Z" fill="currentColor"></path>
+          <path d="M33.9238 0L39.4622 0L39.4622 17.9997H33.9238L33.9238 0Z" fill="currentColor"></path>
+          <path d="M39.4629 6.57703L39.4629 11.4231L22.8477 11.4231L22.8477 6.57703L39.4629 6.57703Z" fill="currentColor"></path>
+          <path d="M39.4629 0L39.4629 4.84609L22.8477 4.84609L22.8477 -3.17744e-07L39.4629 0Z" fill="currentColor"></path>
+          <path d="M78.2324 13.1538L78.2324 17.9999L61.6173 17.9999L61.6173 13.1538L78.2324 13.1538Z" fill="currentColor"></path>
+          <path d="M61.6172 6.57703L67.1556 6.57703L67.1556 17.9999H61.6172L61.6172 6.57703Z" fill="currentColor"></path>
+          <path d="M72.6953 0L78.2337 0L78.2337 17.9997H72.6953L72.6953 0Z" fill="currentColor"></path>
+          <path d="M78.2324 6.57703L78.2324 11.4231L61.6173 11.4231L61.6173 6.57703L78.2324 6.57703Z" fill="currentColor"></path>
+          <path d="M78.2324 0L78.2324 4.84609L61.6173 4.84609L61.6173 -3.17744e-07L78.2324 0Z" fill="currentColor"></path>
+          <path d="M117.691 13.1538L117.691 17.9999L101.076 17.9999L101.076 13.1538L117.691 13.1538Z" fill="currentColor"></path>
+          <path d="M101.074 6.57703L106.613 6.57703L106.613 17.9999H101.074L101.074 6.57703Z" fill="currentColor"></path>
+          <path d="M112.152 0L117.691 0L117.691 17.9997H112.152L112.152 0Z" fill="currentColor"></path>
+          <path d="M117.691 6.57703L117.691 11.4231L101.076 11.4231L101.076 6.57703L117.691 6.57703Z" fill="currentColor"></path>
+          <path d="M117.691 0L117.691 4.84609L101.076 4.84609L101.076 -3.17744e-07L117.691 0Z" fill="currentColor"></path>
+          <path d="M41.5391 0.00012207H47.0774V17.9999H41.5391V0.00012207Z" fill="currentColor"></path>
+          <path d="M54.002 5.53857H59.5403V17.9999H54.002V5.53857Z" fill="currentColor"></path>
+          <path d="M54.002 0.00012207L54.002 5.53851L47.079 5.5385L47.079 0.000121768L54.002 0.00012207Z" fill="currentColor"></path>
+          <path d="M80.3047 0.00012207H85.8431V17.9999H80.3047V0.00012207Z" fill="currentColor"></path>
+          <path d="M92.7676 5.53857L92.7676 12.4616L85.8446 12.4616L85.8446 5.53857L92.7676 5.53857Z" fill="currentColor"></path>
+          <path d="M99 0.00012207L99 5.53851L92.7693 5.5385L92.7693 0.000121768L99 0.00012207Z" fill="currentColor"></path>
+          <path d="M99 12.4615L99 17.9999L92.7693 17.9999L92.7693 12.4615L99 12.4615Z" fill="currentColor"></path>
+        </svg>
+      </a>
+
+      <button type="button" class="wp-discover" id="wpMoreGamesBtn" data-action="open-more-games">
+        <span class="wp-covers" aria-hidden="true">
+          <img src="./assets/live/rel-peel-it-off.png" alt="" />
+          <img src="./assets/live/rel-pet-the-dog.png" alt="" />
+          <img src="./assets/live/rel-perfect-draft.png" alt="" />
+        </span>
+        <span class="wp-discover-label" data-i18n="moreGames">More games</span>
+      </button>
+
+      <div class="wp-bar-right">
+        <a class="wp-create-link" href="https://studio.wanaka.app/" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="M12 5v14"></path>
+          </svg>
+          <span data-i18n="createGames">Create games</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 7h10v10"></path>
+            <path d="M7 17 17 7"></path>
+          </svg>
+        </a>
+
+        <button type="button" class="wp-download" id="wpDownloadBtn" data-action="open-download">
+          <span class="wp-download-content">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" x2="12" y1="15" y2="3"></line>
+            </svg>
+            <span data-i18n="downloadApp">Download app</span>
+          </span>
+        </button>
+
+        <a class="wp-user" href="https://wanaka.games/account" target="_blank" rel="noopener noreferrer" aria-label="Manage account">
+          <img src="./assets/live/user-avatar.webp" alt="" width="32" height="32" />
+        </a>
+
+        <button type="button" class="wp-exit" data-action="exit-game" aria-label="Exit">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+          <span data-i18n="exit">Exit</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ================================================================
+         SHARED PERSISTENT GAME STAGE (NEVER RELOADS WHEN PRESSING P)
+         ================================================================ -->
+    <main class="play-wrapper play-wrapper--desktop" id="playWrapper">
+      <div class="play-game-area" id="gameArea">
+        <div class="play-game-viewport" id="gameViewport">
+          <img class="game-cover-fallback" src="./assets/live/pixel-bloom-cover.png" alt="Pixel Bloom game cover" />
+          <div class="game-loading-veil" id="gameLoadingVeil">
+            <div class="game-loading-spinner" aria-hidden="true"></div>
+            <p class="game-loading-text" data-i18n="loadingGame">Loading your world…</p>
+          </div>
+          <iframe
+            id="gameIframe"
+            class="play-game-iframe"
+            data-game-frame="true"
+            title="Pixel Bloom"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-pointer-lock allow-orientation-lock allow-downloads"
+            allow="autoplay; fullscreen; gamepad; xr-spatial-tracking; clipboard-write; camera; microphone"
+            referrerpolicy="origin"
+          ></iframe>
+          <div class="capture-flash" id="captureFlash" aria-hidden="true"></div>
+          <div class="recording-indicator" id="recordingIndicator" hidden aria-live="polite">
+            <span class="recording-dot" aria-hidden="true"></span>
+            <span id="recordingTimer">00:00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE 1: CURRENT LIVE PAGE BOTTOM ACTION RAIL (.play-rail) -->
+      <div class="play-rail" role="toolbar" focusgroup="toolbar wrap" aria-label="Game actions">
+        <div class="play-rail-group play-rail-group--top" role="group" aria-label="Game stats">
+          <button type="button" class="play-rail-author" data-action="open-author" aria-label="CHAI">
+            <img class="play-avatar" src="./assets/live/author-chai.webp" alt="" width="40" height="40" />
+            <span class="play-rail-author-name">CHAI</span>
+          </button>
+
+          <button type="button" class="play-rail-stat" data-action="toggle-like" aria-pressed="false" aria-label="Like">
+            <span class="play-rail-icon play-rail-icon--like" data-like-icon="rail" aria-hidden="true"></span>
+            <span data-like-count>2</span>
+          </button>
+
+          <div class="play-rail-stat play-rail-stat--static" aria-label="Visits" title="Visits">
+            <span class="play-rail-icon play-rail-icon--visits" aria-hidden="true"></span>
+            <span data-visits-count>3.6K</span>
+          </div>
+        </div>
+
+        <div class="play-rail-group play-rail-group--actions" role="group" aria-label="Player tools">
+          <button type="button" data-action="screenshot" aria-label="Screenshot" title="Screenshot">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 5l1.5-2h5L16 5h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3Z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </button>
+
+          <button type="button" data-action="toggle-record" aria-pressed="false" aria-label="Start recording" title="Start recording">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="5" fill="currentColor"></circle>
+            </svg>
+          </button>
+
+          <button type="button" data-action="toggle-fullscreen" aria-pressed="false" aria-label="Fullscreen" title="Fullscreen">
+            <span class="play-rail-icon play-rail-icon--fullscreen" aria-hidden="true"></span>
+          </button>
+
+          <button type="button" class="play-rail-share-btn" data-action="toggle-share" aria-haspopup="dialog" aria-expanded="false" aria-label="Share" title="Share">
+            <svg width="28" height="28" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11.66 2.5h4.59c.69 0 1.25.55 1.25 1.25v4.58 M10.75 9.25l5.57-5.58 M17.5 12.5v.5a4.5 4.5 0 0 1-4.5 4.5H7A4.5 4.5 0 0 1 2.5 13V7A4.5 4.5 0 0 1 7 2.5h.5"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="play-rail-more-btn" data-action="toggle-more" aria-haspopup="menu" aria-expanded="false" aria-label="More" title="More">
+            <span class="play-rail-icon play-rail-icon--more" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================================================================
+         MODE 1: CURRENT LIVE PAGE RIGHT SIDEBAR (.wp-side)
+         ================================================================ -->
+    <aside class="wp-side" aria-label="More games">
+      <div class="wp-side-main">
+        <h2 data-i18n="moreGames">More games</h2>
+        <div class="wp-filters" role="group" aria-label="Game categories">
+          <button type="button" data-wp-tab="recommended" aria-pressed="true" data-i18n="tabRecommended">Recommended</button>
+          <button type="button" data-wp-tab="similar" aria-pressed="false" data-i18n="tabSimilar">Similar</button>
+          <button type="button" data-wp-tab="popular" aria-pressed="false" data-i18n="tabPopular">Popular</button>
+          <button type="button" class="wp-refresh-btn" data-action="shuffle-related" aria-label="Another batch" title="Another batch">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+              <path d="M21 3v5h-5"></path>
+              <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+              <path d="M8 16H3v5"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="wp-cards" id="wpCardsGrid"></div>
+      </div>
+
+      <div class="app-code" data-inline="true">
+        <a href="https://apps.apple.com/app/id6812991835" target="_blank" rel="noopener noreferrer" aria-label="Download Wanaka on iOS">
+          <svg height="84" width="84" viewBox="0 0 37 37" role="img" aria-hidden="true">
+            <path fill="#FFFFFF" d="M0,0 h37v37H0z" shape-rendering="crispEdges"></path>
+            <path fill="#000000" d="M4 4h7v1H4zM13 4h2v1H13zM16 4h3v1H16zM21 4h3v1H21zM26,4 h7v1H26zM4 5h1v1H4zM10 5h1v1H10zM15 5h1v1H15zM19 5h3v1H19zM24 5h1v1H24zM26 5h1v1H26zM32,5 h1v1H32zM4 6h1v1H4zM6 6h3v1H6zM10 6h1v1H10zM12 6h1v1H12zM14 6h3v1H14zM19 6h1v1H19zM24 6h1v1H24zM26 6h1v1H26zM28 6h3v1H28zM32,6 h1v1H32zM4 7h1v1H4zM6 7h3v1H6zM10 7h1v1H10zM12 7h1v1H12zM14 7h4v1H14zM19 7h3v1H19zM23 7h1v1H23zM26 7h1v1H26zM28 7h3v1H28zM32,7 h1v1H32zM4 8h1v1H4zM6 8h3v1H6zM10 8h1v1H10zM12 8h1v1H12zM16 8h1v1H16zM18 8h1v1H18zM22 8h3v1H22zM26 8h1v1H26zM28 8h3v1H28zM32,8 h1v1H32zM4 9h1v1H4zM10 9h1v1H10zM12 9h2v1H12zM16 9h2v1H16zM19 9h2v1H19zM22 9h1v1H22zM24 9h1v1H24zM26 9h1v1H26zM32,9 h1v1H32zM4 10h7v1H4zM12 10h1v1H12zM14 10h1v1H14zM16 10h1v1H16zM18 10h1v1H18zM20 10h1v1H20zM22 10h1v1H22zM24 10h1v1H24zM26,10 h7v1H26zM12 11h1v1H12zM15 11h2v1H15zM18 11h2v1H18zM23 11h2v1H23zM4 12h1v1H4zM6 12h5v1H6zM14 12h2v1H14zM17 12h1v1H17zM20 12h2v1H20zM23 12h1v1H23zM26 12h5v1H26zM4 13h2v1H4zM8 13h1v1H8zM12 13h2v1H12zM15 13h1v1H15zM18 13h1v1H18zM23 13h4v1H23zM28 13h1v1H28zM32,13 h1v1H32zM5 14h1v1H5zM9 14h5v1H9zM16 14h1v1H16zM18 14h3v1H18zM22 14h1v1H22zM24 14h1v1H24zM26 14h2v1H26zM4 15h1v1H4zM6 15h1v1H6zM8 15h2v1H8zM12 15h5v1H12zM18 15h2v1H18zM22 15h2v1H22zM25 15h2v1H25zM28 15h2v1H28zM31 15h1v1H31zM5 16h1v1H5zM10 16h1v1H10zM16 16h1v1H16zM20 16h2v1H20zM27 16h1v1H27zM29 16h2v1H29zM5 17h1v1H5zM8 17h2v1H8zM11 17h1v1H11zM15 17h3v1H15zM23 17h6v1H23zM32,17 h1v1H32zM4 18h3v1H4zM8 18h3v1H8zM12 18h4v1H12zM17 18h3v1H17zM22 18h1v1H22zM25 18h1v1H25zM28 18h3v1H28zM5 19h1v1H5zM8 19h2v1H8zM11 19h1v1H11zM13 19h3v1H13zM17 19h1v1H17zM22 19h3v1H22zM28 19h1v1H28zM31 19h1v1H31zM5 20h3v1H5zM9 20h2v1H9zM12 20h3v1H12zM18 20h6v1H18zM27 20h1v1H27zM29 20h2v1H29zM4 21h2v1H4zM7 21h3v1H7zM11 21h4v1H11zM16 21h1v1H16zM21 21h3v1H21zM26 21h3v1H26zM30 21h1v1H30zM32,21 h1v1H32zM4 22h1v1H4zM6 22h3v1H6zM10 22h2v1H10zM13 22h4v1H13zM19 22h3v1H19zM24 22h2v1H24zM28 22h1v1H28zM30 22h1v1H30zM4 23h1v1H4zM6 23h1v1H6zM11 23h3v1H11zM15 23h2v1H15zM18 23h2v1H18zM24 23h2v1H24zM28 23h1v1H28zM31 23h1v1H31zM4 24h1v1H4zM7 24h6v1H7zM16 24h1v1H16zM19 24h3v1H19zM24 24h5v1H24zM30,24 h3v1H30zM12 25h3v1H12zM17 25h2v1H17zM21 25h2v1H21zM24 25h1v1H24zM28,25 h5v1H28zM4 26h7v1H4zM13 26h2v1H13zM17 26h3v1H17zM22 26h3v1H22zM26 26h1v1H26zM28 26h3v1H28zM4 27h1v1H4zM10 27h1v1H10zM12 27h1v1H12zM15 27h3v1H15zM19 27h1v1H19zM23 27h2v1H23zM28 27h1v1H28zM32,27 h1v1H32zM4 28h1v1H4zM6 28h3v1H6zM10 28h1v1H10zM12 28h2v1H12zM15 28h1v1H15zM18 28h1v1H18zM20 28h2v1H20zM24 28h5v1H24zM30 28h1v1H30zM4 29h1v1H4zM6 29h3v1H6zM10 29h1v1H10zM12 29h2v1H12zM15 29h1v1H15zM22 29h1v1H22zM27 29h1v1H27zM29,29 h4v1H29zM4 30h1v1H4zM6 30h3v1H6zM10 30h1v1H10zM12 30h1v1H12zM14 30h1v1H14zM17 30h3v1H17zM23 30h2v1H23zM26 30h6v1H26zM4 31h1v1H4zM10 31h1v1H10zM15 31h2v1H15zM20 31h1v1H20zM22 31h1v1H22zM24 31h2v1H24zM27 31h3v1H27zM31 31h1v1H31zM4 32h7v1H4zM12 32h2v1H12zM15 32h1v1H15zM19 32h5v1H19zM25 32h1v1H25zM28 32h1v1H28zM30 32h1v1H30z" shape-rendering="crispEdges"></path>
+          </svg>
+        </a>
+        <div class="app-code-caption">
+          <span data-i18n="iosScan">iOS · Scan to download</span>
+          <span data-i18n="androidSoon">Android · Coming soon</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================================================================
+         MODE 2: FIGMA OPTIMIZED REDESIGN RIGHT SIDEBAR (node 53160:53661)
+         ================================================================ -->
+    <aside class="rd-sidebar" id="rdSidebar" aria-label="Game sidebar">
+      <!-- Fixed Top Toolbar (53160:53665) -->
+      <div class="rd-toolbar" role="toolbar" focusgroup="toolbar wrap" aria-label="Player toolbar">
+        <div class="rd-toolbar-left" role="group" aria-label="Playback and capture tools">
+          <button type="button" class="rd-icon-btn" id="rdVolumeBtn" data-action="toggle-volume" aria-haspopup="dialog" aria-expanded="false" aria-label="Volume" title="Volume">
+            <img src="./assets/figma/icon-volume-high.svg" width="24" height="20.57" alt="" />
+          </button>
+
+          <button type="button" class="rd-icon-btn" data-action="toggle-fullscreen" aria-pressed="false" aria-label="Fullscreen" title="Fullscreen">
+            <img src="./assets/figma/icon-fullscreen.svg" width="24" height="24" alt="" />
+          </button>
+
+          <button type="button" class="rd-icon-btn" data-action="toggle-record" aria-pressed="false" aria-label="Start recording" title="Start recording">
+            <img src="./assets/figma/icon-record.svg" width="24" height="24" alt="" />
+          </button>
+
+          <button type="button" class="rd-icon-btn" data-action="screenshot" aria-label="Screenshot" title="Screenshot">
+            <img src="./assets/figma/icon-camera.svg" width="24" height="20.57" alt="" />
+          </button>
+
+          <button type="button" class="rd-icon-btn" id="rdMoreBtn" data-action="toggle-more" aria-haspopup="menu" aria-expanded="false" aria-label="More" title="More">
+            <img src="./assets/figma/icon-more.svg" width="24" height="24" alt="" />
+          </button>
+        </div>
+
+        <button type="button" class="rd-icon-btn" data-action="toggle-sidebar" aria-expanded="true" aria-controls="rdSidebar" aria-label="Collapse sidebar" title="Collapse sidebar">
+          <img src="./assets/figma/icon-sidebar-toggle.svg" width="24" height="24" alt="" />
+        </button>
+      </div>
+
+      <!-- Scrollable Middle Content (53160:53691) -->
+      <div class="rd-scroll">
+        <!-- Title & Creator + Score Summary (53160:53692) -->
+        <section class="rd-game-head">
+          <div class="rd-app-artwork">
+            <img src="./assets/live/pixel-bloom-cover.png" alt="Pixel Bloom artwork" />
+          </div>
+
+          <div class="rd-game-meta">
+            <h1 class="rd-game-title" id="rdGameTitle">Pixel Bloom</h1>
+            <div class="rd-creator-genre">
+              <button type="button" class="rd-creator-btn" data-action="open-author">
+                <span>CHAI</span>
+                <img src="./assets/figma/icon-creator-chevron.svg" width="13" height="13" alt="" />
+              </button>
+              <span class="rd-genre-tag" id="rdGenreTag">Casual</span>
+            </div>
+          </div>
+
+          <div class="rd-score-summary" aria-label="Score 8.0 out of 10">
+            <div class="rd-score-row">
+              <span class="rd-icon-16">
+                <img src="./assets/figma/icon-esports-gold.svg" width="15.43" height="15.41" alt="" />
+              </span>
+              <span class="rd-score-num">8.0</span>
+            </div>
+            <span class="rd-score-denom">/10</span>
+          </div>
+        </section>
+
+        <!-- 3-Column Stats / Action Cards (53160:53708) -->
+        <section class="rd-stats-row" aria-label="Game interactions">
+          <button type="button" class="rd-stat-card" data-action="toggle-like" aria-pressed="false" aria-label="Like">
+            <span class="rd-icon-24">
+              <img id="rdLikeIcon" src="./assets/figma/icon-like.svg" width="24" height="24" alt="" />
+            </span>
+            <span class="rd-stat-val" data-like-count>2</span>
+          </button>
+
+          <div class="rd-stat-card rd-stat-card--static" aria-label="Visits">
+            <span class="rd-icon-24">
+              <img src="./assets/figma/icon-plays.svg" width="24" height="24" alt="" />
+            </span>
+            <span class="rd-stat-val" data-visits-count>3.6K</span>
+          </div>
+
+          <button type="button" class="rd-stat-card" id="rdShareCardBtn" data-action="toggle-share" aria-haspopup="dialog" aria-expanded="false" aria-label="Share">
+            <span class="rd-icon-24">
+              <img src="./assets/figma/icon-share.svg" width="23.14" height="23.14" alt="" />
+            </span>
+            <span class="rd-stat-val" data-share-count>128</span>
+          </button>
+        </section>
+
+        <!-- Description Card (53160:53746) -->
+        <section class="rd-desc-wrap">
+          <div class="rd-desc-card" id="rdDescCard">
+            <p class="rd-desc-lead" id="rdDescLead"></p>
+            <p class="rd-desc-body">
+              <span id="rdDescBodyText"></span>
+              <button type="button" class="rd-desc-more" id="rdDescMoreBtn" aria-expanded="false" data-i18n="more">More</button>
+            </p>
+          </div>
+        </section>
+
+        <!-- Primary CTA: Create games (53160:54072) -->
+        <div class="rd-cta-wrap">
+          <a class="rd-cta-btn" href="https://studio.wanaka.app/" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/figma/icon-sparkle.svg" width="20" height="20" alt="" />
+            <span data-i18n="createGames">Create games</span>
+          </a>
+        </div>
+
+        <!-- Related Games Header (53160:53761) -->
+        <div class="rd-related-head">
+          <h2 data-i18n="relatedGames">Related Games</h2>
+          <button type="button" class="rd-refresh-btn" data-action="shuffle-related" aria-label="Another batch" title="Another batch">
+            <img src="./assets/figma/icon-refresh-sync.svg" width="20" height="19.29" alt="" />
+          </button>
+        </div>
+
+        <!-- Filter Tabs (53169:54399) -->
+        <div class="rd-tabs" role="tablist" aria-label="Related game lists">
+          <button type="button" role="tab" class="rd-tab" data-rd-tab="popular" aria-selected="true" data-i18n="tabPopular">Popular</button>
+          <button type="button" role="tab" class="rd-tab" data-rd-tab="recommended" aria-selected="false" data-i18n="tabRecommended">Recommended</button>
+          <button type="button" role="tab" class="rd-tab" data-rd-tab="similar" aria-selected="false" data-i18n="tabSimilar">Similar</button>
+        </div>
+
+        <!-- 2-Column Related Games Grid (53169:54242) -->
+        <div class="rd-games-grid" id="rdGamesGrid"></div>
+      </div>
+
+      <!-- Sticky Bottom Footer (53169:54306) -->
+      <div class="rd-footer">
+        <div class="rd-footer-fade">
+          <button type="button" class="rd-more-games-btn" data-action="open-more-games">
+            <span class="rd-icon-20">
+              <img src="./assets/figma/icon-more-games.svg" width="18.69" height="15.48" alt="" />
+            </span>
+            <span data-i18n="moreGames">More games</span>
+          </button>
+        </div>
+
+        <div class="rd-qr-wrap">
+          <a class="rd-qr-card" href="https://apps.apple.com/app/id6812991835" target="_blank" rel="noopener noreferrer">
+            <img class="rd-qr-img" src="./assets/figma/qr-code.svg" width="80" height="80" alt="QR code to play on mobile" />
+            <div class="rd-qr-copy">
+              <img class="rd-wordmark" src="./assets/figma/brand-wordmark.svg" width="112.853" height="24" alt="Wanaka" />
+              <p class="rd-qr-title" data-i18n="playOnMobile">Play this game on mobile</p>
+              <p class="rd-qr-sub" data-i18n="pcProgressNote">PC progress won’t transfer.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Floating Re-expand Sidebar Button (when collapsed in redesign mode) -->
+    <button type="button" class="rd-expand-handle" id="rdExpandHandle" data-action="toggle-sidebar" aria-label="Expand sidebar" title="Expand sidebar" hidden>
+      <img src="./assets/figma/icon-sidebar-toggle.svg" width="24" height="24" alt="" />
+    </button>
+
+    <!-- ================================================================
+         IFRAME-SAFE CLICK SCRIM FOR POPOVERS & MENUS
+         ================================================================ -->
+    <div class="overlay-click-scrim" id="overlayScrim" hidden aria-hidden="true"></div>
+
+    <!-- ================================================================
+         SHARED VOLUME POPOVER
+         ================================================================ -->
+    <div class="volume-popover" id="volumePopover" role="dialog" aria-label="Volume control" hidden>
+      <button type="button" class="volume-mute-btn" id="volumeMuteBtn" aria-label="Mute" aria-pressed="false">
+        <span class="play-rail-icon play-rail-icon--sound" id="volumePopoverIcon" aria-hidden="true"></span>
+      </button>
+      <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="80" aria-label="Volume level" />
+      <span class="volume-pct" id="volumePct">80%</span>
+    </div>
+
+    <!-- ================================================================
+         SHARED SHARE POPOVER (Figma 49899:1931 / live .play-share-popover)
+         ================================================================ -->
+    <div class="play-share-popover" id="sharePopover" role="dialog" aria-label="Share game" hidden>
+      <div class="play-share-content">
+        <div class="play-share-social-row">
+          <button type="button" class="play-share-social-btn" data-share-channel="TikTok">
+            <img class="play-share-social-icon" src="./assets/live/share-tiktok.webp" width="56" height="56" alt="" />
+            <span class="play-share-social-label">TikTok</span>
+          </button>
+          <button type="button" class="play-share-social-btn" data-share-channel="Instagram">
+            <img class="play-share-social-icon" src="./assets/live/share-instagram.webp" width="56" height="56" alt="" />
+            <span class="play-share-social-label">Instagram</span>
+          </button>
+          <button type="button" class="play-share-social-btn" data-share-channel="X">
+            <img class="play-share-social-icon" src="./assets/live/share-x.svg" width="56" height="56" alt="" />
+            <span class="play-share-social-label">X</span>
+          </button>
+          <button type="button" class="play-share-social-btn" data-share-channel="Reddit">
+            <img class="play-share-social-icon" src="./assets/live/share-reddit.webp" width="56" height="56" alt="" />
+            <span class="play-share-social-label">Reddit</span>
+          </button>
+          <button type="button" class="play-share-social-btn" data-share-channel="WhatsApp">
+            <img class="play-share-social-icon" src="./assets/live/share-whatsapp.svg" width="56" height="56" alt="" />
+            <span class="play-share-social-label">WhatsApp</span>
+          </button>
+          <button type="button" class="play-share-social-btn" data-share-channel="Facebook">
+            <img class="play-share-social-icon" src="./assets/live/share-facebook.svg" width="56" height="56" alt="" />
+            <span class="play-share-social-label">Facebook</span>
+          </button>
+        </div>
+
+        <div class="play-share-link-row">
+          <span class="play-share-link-text" id="shareLinkText">https://wanaka.games/g/gam_0hwGZPYPmc1Ld93/versions/5</span>
+          <button type="button" class="play-btn" id="shareCopyBtn" data-action="copy-share-link" data-i18n="copy">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         SHARED MORE MENU + LANGUAGE SUBMENU
+         ================================================================ -->
+    <div class="wui-home-menu play-rail-more-menu" id="moreMenu" data-appearance="player" hidden>
+      <div focusgroup="menu nomemory" aria-label="More actions">
+        <button type="button" class="wui-home-menu-item" data-menu-action="versions">
+          <span class="menu-icon play-rail-icon--versions" aria-hidden="true"></span>
+          <span data-i18n="versions">Versions</span>
+        </button>
+        <button type="button" class="wui-home-menu-item" data-menu-action="history">
+          <span class="menu-icon play-rail-icon--history" aria-hidden="true"></span>
+          <span data-i18n="playHistory">Play history</span>
+        </button>
+        <button type="button" class="wui-home-menu-item" data-menu-action="details">
+          <span class="menu-icon play-rail-icon--details" aria-hidden="true"></span>
+          <span data-i18n="details">Details</span>
+        </button>
+        <button type="button" class="wui-home-menu-item" data-menu-action="report">
+          <span class="menu-icon play-rail-icon--report" aria-hidden="true"></span>
+          <span data-i18n="report">Report</span>
+        </button>
+        <button type="button" class="wui-home-menu-item" data-menu-action="back">
+          <span class="menu-icon play-rail-icon--games" aria-hidden="true"></span>
+          <span data-i18n="backToGames">Back to games</span>
+        </button>
+        <button type="button" class="wui-home-menu-item wui-home-menu-item--lang" id="langMenuTrigger" aria-haspopup="menu" aria-expanded="false">
+          <span class="menu-icon play-rail-icon--language" aria-hidden="true"></span>
+          <span id="langTriggerLabel" data-i18n="langShort">EN</span>
+          <span class="menu-icon menu-icon--arrow play-rail-icon--language-arrow" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="wui-home-menu play-rail-locale-menu" id="langSubmenu" data-appearance="player" hidden>
+      <div focusgroup="menu nomemory" aria-label="Language">
+        <button type="button" class="wui-home-menu-item" data-lang="en" aria-checked="true" role="menuitemradio">English</button>
+        <button type="button" class="wui-home-menu-item" data-lang="zh" aria-checked="false" role="menuitemradio">简体中文</button>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         SHARED SLIDE-IN DRAWER (Author / Details / Versions)
+         ================================================================ -->
+    <div class="play-drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <section class="play-drawer" id="playDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+      <header class="play-drawer-header">
+        <h2 id="drawerTitle"></h2>
+        <button type="button" id="drawerCloseBtn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </header>
+      <div class="play-drawer-scroll" id="drawerBody"></div>
+    </section>
+
+    <!-- ================================================================
+         SHARED NATIVE DIALOGS (More Games / Download App / History / Report)
+         ================================================================ -->
+    <dialog class="wk-dialog" id="moreGamesDialog" aria-labelledby="moreGamesDialogTitle">
+      <div class="wk-dialog-head">
+        <h2 id="moreGamesDialogTitle" data-i18n="moreGames">More games</h2>
+        <button type="button" class="wk-dialog-close" data-close-dialog aria-label="Close">✕</button>
+      </div>
+      <div class="wk-dialog-body">
+        <div class="wp-filters" id="dialogFilters">
+          <button type="button" data-dialog-tab="recommended" aria-pressed="true" data-i18n="tabRecommended">Recommended</button>
+          <button type="button" data-dialog-tab="similar" aria-pressed="false" data-i18n="tabSimilar">Similar</button>
+          <button type="button" data-dialog-tab="popular" aria-pressed="false" data-i18n="tabPopular">Popular</button>
+        </div>
+        <div class="wk-dialog-grid" id="dialogGamesGrid"></div>
+      </div>
+    </dialog>
+
+    <dialog class="wk-dialog wk-dialog--narrow" id="downloadDialog" aria-labelledby="downloadDialogTitle">
+      <div class="wk-dialog-head">
+        <h2 id="downloadDialogTitle" data-i18n="downloadModalTitle">Play Wanaka on iOS</h2>
+        <button type="button" class="wk-dialog-close" data-close-dialog aria-label="Close">✕</button>
+      </div>
+      <div class="wk-dialog-body wk-dialog-body--center">
+        <img src="./assets/figma/qr-code.svg" width="176" height="176" alt="Download Wanaka iOS QR code" class="wk-dialog-qr" />
+        <p class="wk-dialog-sub" data-i18n="downloadModalSubtitle">Scan with your iPhone camera to get the app.</p>
+        <p class="wk-dialog-muted" data-i18n="androidSoon">Android · Coming soon</p>
+      </div>
+    </dialog>
+
+    <dialog class="wk-dialog wk-dialog--narrow" id="historyDialog" aria-labelledby="historyDialogTitle">
+      <div class="wk-dialog-head">
+        <h2 id="historyDialogTitle" data-i18n="recentlyPlayed">Recently Played</h2>
+        <button type="button" class="wk-dialog-close" data-close-dialog aria-label="Close">✕</button>
+      </div>
+      <div class="wk-dialog-body wk-dialog-body--center">
+        <p class="wk-dialog-muted" data-i18n="noRecentGames">No recently played games yet.</p>
+      </div>
+    </dialog>
+
+    <dialog class="wk-dialog wk-dialog--narrow" id="reportDialog" aria-labelledby="reportDialogTitle">
+      <div class="wk-dialog-head">
+        <h2 id="reportDialogTitle" data-i18n="reportTitle">Report Game</h2>
+        <button type="button" class="wk-dialog-close" data-close-dialog aria-label="Close">✕</button>
+      </div>
+      <form class="wk-dialog-body wk-report-form" id="reportForm">
+        <textarea id="reportTextarea" rows="4" required placeholder="Tell us what’s wrong with this game..."></textarea>
+        <button type="submit" class="wk-report-submit" data-i18n="reportSubmit">Submit report</button>
+      </form>
+    </dialog>
+
+    <!-- Live Status Toast (ListTip style) -->
+    <div class="wk-toast" id="wkToast" role="status" aria-live="polite" hidden>
+      <span class="wk-toast-icon" id="wkToastIcon" aria-hidden="true"></span>
+      <span class="wk-toast-text" id="wkToastText"></span>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

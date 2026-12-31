@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Like-1--Streamline-Flex-Remix-Liked" clip-path="url(#clip0_liked)">
+<g id="Union" filter="url(#filter0_d_liked)">
+<path d="M10.6044 1.85911C11.2355 0.961599 12.2642 0.427734 13.3613 0.427734C15.4069 0.427734 16.9821 2.23538 16.6983 4.26215L16.4679 5.90819H18.3254C19.3743 5.90819 20.7549 6.40022 21.8714 7.29259C23.0215 8.21207 24 9.64734 24 11.5792C24 13.3292 23.2685 16.0161 22.1451 18.2503C21.5779 19.3785 20.8774 20.4598 20.0585 21.2748C19.2485 22.0809 18.2134 22.7306 16.9993 22.7306C13.02 22.7306 9.04579 21.5527 6.98556 20.9421L6.9535 20.9326C6.75838 20.8749 6.58323 20.8229 6.42667 20.7773H6.32367C6.13596 22.3507 4.79698 23.5706 3.17309 23.5706C1.42064 23.5706 0 22.15 0 20.3974V9.74963C0 7.99718 1.42064 6.57653 3.17309 6.57653C4.55945 6.57653 5.73814 7.46561 6.17011 8.7047L10.5815 1.89297C10.5889 1.88153 10.5965 1.87025 10.6044 1.85911Z" fill="#F76560"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_liked" x="-1.05882" y="0.427734" width="26.1176" height="25.2605" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1.05882"/>
+<feGaussianBlur stdDeviation="0.529412"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.15 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_liked"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_liked" result="shape"/>
+</filter>
+<clipPath id="clip0_liked">
+<rect width="24" height="24" fill="white"/>
+</clipPath>
+</defs>
+</svg>
